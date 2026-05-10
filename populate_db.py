@@ -10,6 +10,11 @@ from database import AsyncSessionLocal, engine
 from image_utils import PROFILE_PICS_DIR
 from main import app
 
+# Force SelectorEventLoop on Windows
+asyncio.set_event_loop_policy(
+    asyncio.WindowsSelectorEventLoopPolicy()
+)
+
 POPULATE_IMAGES_DIR = Path("populate_images")
 
 USERS = [
